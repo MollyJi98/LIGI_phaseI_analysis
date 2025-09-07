@@ -166,7 +166,8 @@ p_adj_matrix <- p_adj_matrix[target_order, target_order]
 
 
 star_mat <- matrix("", nrow = nrow(cor_matrix), ncol = ncol(cor_matrix))
-star_mat[p_value_matrix < 0.05/31] <- "*"
+star_mat <- ifelse(p_adj_matrix < 0.05/32, "**", 
+                   ifelse(p_value_matrix < 0.05, "*", ""))
 rownames(star_mat) <- rownames(cor_matrix)
 colnames(star_mat) <- colnames(cor_matrix)
 
@@ -229,5 +230,6 @@ pheatmap(UR_matrix,name="rg_UR",
 )
 
 dev.off()
+
 
 #############same for the other 4 lobes#############
